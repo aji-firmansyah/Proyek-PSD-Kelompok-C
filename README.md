@@ -15,20 +15,18 @@ Proyek ini adalah tugas mata kuliah Pengantar Sains Data. Tujuan dari proyek kam
 ```
 Proyek-PSD-Kelompok-C/
 │
-├── data/
+├── Dataset/
 │   └── Rice_Cammeo_Osmancik.xlsx
 │
 ├── File .ipynb/
-│   │
 │   ├── 1. Eksplorasi dan Preprocessing Data
-│   │
 │   ├── 2. Pemodelan K-Nearest Neighbors
-│   │
 │   ├── 3. Pemodelan Decision Tree
-│   │
 │   ├── 4. Evaluasi Model
-│   │
-│   └── Proyek_Pengantar_Sains_Data_Kelompok_C (1)
+│   └── Proyek_Pengantar_Sains_Data_Kelompok_C
+│
+├── Laporan/
+│   └── LAPORAN PROJEK KELOMPOK
 │
 ├── Presentasi/
 │   └── Presentasi kelompok C.pdf
@@ -36,10 +34,10 @@ Proyek-PSD-Kelompok-C/
 └── README.md
 ```
 
-* `Data/`: dataset yang digunakan dalam analisis.
-* `Laporan akhir/`: berisi hasil laporan analisis.
+* `Dataset/`: dataset yang digunakan dalam analisis.
 * `File .ipynb/`: notebook python yang berisi kode dan proses analisis.
-* `Presentasi/`: gambar hasil visualisasi.
+* `Laporan/`: berisi hasil laporan analisis.
+* `Presentasi/`: folder yang berisi file presentasi proyek dalam format PDF.
 * `README.md`: informasi dan petunjuk penggunaan proyek.
 
 ## Petunjuk Menjalankan Notebook di Google Colab
