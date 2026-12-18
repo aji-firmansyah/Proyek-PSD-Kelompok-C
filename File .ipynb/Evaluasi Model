@@ -1,1 +1,37 @@
+#TABEL PERBANDINGAN KINERJA KEDUA MODEL (KELAS POSITIF = CAMMEO = 1)
+from sklearn.metrics import (accuracy_score, precision_score, recall_score, f1_score,
+                             confusion_matrix, ConfusionMatrixDisplay,
+                             classification_report, roc_auc_score, RocCurveDisplay)
+from scipy.stats import binomtest
 
+POS = 1
+nama_kelas = ['Osmancik (0)', 'Cammeo (1)']
+
+# Kumpulan model dan prediksi yang sudah dibuat pada bagian 8 dan 9
+model_dict = {
+    'KNN': (model_knn, y_train_pred_knn, y_test_pred_knn),
+    'Decision Tree': (model_dt, y_train_pred_dt, y_test_pred_dt)
+}
+
+def hitung_metrik(y_true, y_pred):
+    return {
+        'Accuracy' : accuracy_score(y_true, y_pred),
+        'Precision': precision_score(y_true, y_pred, pos_label=POS),
+        'Recall'   : recall_score(y_true, y_pred, pos_label=POS),
+        'F1-score' : f1_score(y_true, y_pred, pos_label=POS)
+    }
+
+baris = []
+for nama, (m, p_tr, p_te) in model_dict.items():
+    for data, y_asli, y_pred in [('Training', y_train_encoded, p_tr),
+                                 ('Testing',  y_test_encoded,  p_te)]:
+        baris.append({'Model': nama, 'Data': data, **hitung_metrik(y_asli, y_pred)})
+
+tabel_perbandingan = pd.DataFrame(baris)
+display(tabel_perbandingan.round(4))
+
+# Format lebar: metrik pada data uji, satu baris per model
+tabel_uji = (tabel_perbandingan[tabel_perbandingan['Data'] == 'Testing']
+             .set_index('Model').drop(columns='Data'))
+print("\nKinerja pada data uji (kelas positif = Cammeo):")
+display(tabel_uji.round(4))
