@@ -16,7 +16,7 @@ Proyek ini adalah tugas mata kuliah Pengantar Sains Data. Tujuan dari proyek kam
 Proyek-PSD-Kelompok-C/
 │
 ├── data/
-│   └── dataset.csv
+│   └── Rice_Cammeo_Osmancik.xlsx
 │
 ├── notebook/
 │   └── analisis_data.ipynb
