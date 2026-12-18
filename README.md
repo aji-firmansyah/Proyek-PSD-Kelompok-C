@@ -13,7 +13,20 @@ Proyek ini adalah tugas mata kuliah Pengantar Sains Data. Tujuan dari proyek kam
 ## Struktur repository
 
 ```
-git ls-tree -r --name-only HEAD
+Proyek-PSD-Kelompok-C/
+│
+├── data/
+│   └── dataset.csv
+│
+├── notebook/
+│   └── analisis_data.ipynb
+│
+├── images/
+│   └── visualisasi.png
+│
+├── README.md
+│
+└── requirements.txt
 ```
 
 * `Data/`: dataset yang digunakan dalam analisis.
