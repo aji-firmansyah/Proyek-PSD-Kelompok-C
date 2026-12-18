@@ -31,15 +31,15 @@ Proyek-PSD-Kelompok-C/
 │   └── Proyek_Pengantar_Sains_Data_Kelompok_C (1)
 │
 ├── Presentasi/
-│   └── visualisasi.png
+│   └── Presentasi kelompok C.pdf
 │
 └── README.md
 ```
 
 * `Data/`: dataset yang digunakan dalam analisis.
 * `Laporan akhir/`: berisi hasil laporan analisis.
-* `notebook/`: notebook python yang berisi kode dan proses analisis.
-* `slide presentasi/`: gambar hasil visualisasi.
+* `File .ipynb/`: notebook python yang berisi kode dan proses analisis.
+* `Presentasi/`: gambar hasil visualisasi.
 * `README.md`: informasi dan petunjuk penggunaan proyek.
 
 ## Cara menjalankan notebook
