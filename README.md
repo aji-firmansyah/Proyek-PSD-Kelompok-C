@@ -18,15 +18,22 @@ Proyek-PSD-Kelompok-C/
 ├── data/
 │   └── Rice_Cammeo_Osmancik.xlsx
 │
-├── notebook/
-│   └── analisis_data.ipynb
+├── File .ipynb/
+│   │
+│   ├── 1. Eksplorasi dan Preprocessing Data
+│   │
+│   ├── 2. Pemodelan K-Nearest Neighbors
+│   │
+│   ├── 3. Pemodelan Decision Tree
+│   │
+│   ├── 4. Evaluasi Model
+│   │
+│   └── Proyek_Pengantar_Sains_Data_Kelompok_C (1)
 │
-├── images/
+├── Presentasi/
 │   └── visualisasi.png
 │
-├── README.md
-│
-└── requirements.txt
+└── README.md
 ```
 
 * `Data/`: dataset yang digunakan dalam analisis.
