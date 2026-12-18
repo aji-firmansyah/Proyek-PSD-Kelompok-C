@@ -1,1 +1,132 @@
+#8.1 Mengimport library KNN
+from sklearn.neighbors import KNeighborsClassifier
+#8.2 MENENTUKAN RENTANG NILAI K
+nilai_k = range(1, 21)
+print("Nilai K yang akan diuji:")
+print(list(nilai_k))
+#8.3 MENGUJI NILAI K DENGAN CROSS-VALIDATION
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import cross_val_score
+hasil_cv_knn = []
+for k in nilai_k:
+    pipeline = Pipeline([
+        ('scaler', StandardScaler()),
+        ('knn', KNeighborsClassifier(n_neighbors=k))
+    ])
+    skor = cross_val_score(
+        pipeline,
+        X_train,
+        y_train_encoded,
+        cv=5,
+        scoring='f1_macro'
+    )
+    hasil_cv_knn.append(skor.mean())
+    print(f"K = {k}, F1-score CV = {skor.mean():.4f}")
+#8.4 MEMBANDINGKAN HASIL CROSS-VALIDATION
+tabel_cv_knn = pd.DataFrame({
+    'K': list(nilai_k),
+    'F1-score CV': hasil_cv_knn
+})
+display(tabel_cv_knn.round(4))
+#8.5 VISUALISASI HASIL CROSS-VALIDATION
+plt.figure(figsize=(10, 5))
+plt.plot(
+    tabel_cv_knn['K'],
+    tabel_cv_knn['F1-score CV'],
+    marker='o'
+)
+plt.title('F1-score Cross-Validation pada Berbagai Nilai K')
+plt.xlabel('Nilai K')
+plt.ylabel('F1-score Macro')
+plt.xticks(list(nilai_k))
+plt.grid(True)
+plt.show()
+#8.6 MENENTUKAN NILAI K TERBAIK
+k_terbaik = tabel_cv_knn.loc[
+    tabel_cv_knn['F1-score CV'].idxmax(), 'K'
+]
+print("Nilai K terbaik:", k_terbaik)
+#8.7 MEMBENTUK MODEL KNN FINAL
+model_knn = Pipeline([
+    ('scaler', StandardScaler()),
+    ('knn', KNeighborsClassifier(n_neighbors=int(k_terbaik)))
+])
+model_knn.fit(X_train, y_train_encoded)
+print("Model KNN berhasil dibentuk")
+print("K terbaik:", int(k_terbaik))
+#8.8 MELAKUKAN PREDIKSI
+y_train_pred_knn = model_knn.predict(X_train)
+y_test_pred_knn = model_knn.predict(X_test)
+print("Prediksi data training:")
+print(y_train_pred_knn)
+print("\nPrediksi data testing:")
+print(y_test_pred_knn)
 
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
+import pandas as pd
+
+#Evaluasi untuk kelas positif (Cammeo = 1)
+hasil_knn_positif = pd.DataFrame({
+    'Data': ['Training', 'Testing'],
+    'Accuracy': [
+        accuracy_score(y_train_encoded, y_train_pred_knn),
+        accuracy_score(y_test_encoded, y_test_pred_knn)
+    ],
+    'Precision': [
+        precision_score(y_train_encoded, y_train_pred_knn, pos_label=1),
+        precision_score(y_test_encoded, y_test_pred_knn, pos_label=1)
+    ],
+    'Recall': [
+        recall_score(y_train_encoded, y_train_pred_knn, pos_label=1),
+        recall_score(y_test_encoded, y_test_pred_knn, pos_label=1)
+    ],
+    'F1-score': [
+        f1_score(y_train_encoded, y_train_pred_knn, pos_label=1),
+        f1_score(y_test_encoded, y_test_pred_knn, pos_label=1)
+    ]
+})
+print("Evaluasi (kelas positif = Cammeo):")
+display(hasil_knn_positif.round(4))
+#8.9 EVALUASI MODEL KNN
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
+hasil_evaluasi_knn = pd.DataFrame({
+    'Data': ['Training', 'Testing'],
+    'Accuracy': [
+        accuracy_score(y_train_encoded, y_train_pred_knn),
+        accuracy_score(y_test_encoded, y_test_pred_knn)
+    ],
+    'Precision': [
+        precision_score(y_train_encoded, y_train_pred_knn, average='macro'),
+        precision_score(y_test_encoded, y_test_pred_knn, average='macro')
+    ],
+    'Recall': [
+        recall_score(y_train_encoded, y_train_pred_knn, average='macro'),
+        recall_score(y_test_encoded, y_test_pred_knn, average='macro')
+    ],
+    'F1-score': [
+        f1_score(y_train_encoded, y_train_pred_knn, average='macro'),
+        f1_score(y_test_encoded, y_test_pred_knn, average='macro')
+    ]
+})
+display(hasil_evaluasi_knn.round(4))
+#8.10 CONFUSION MATRIX KNN
+from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
+cm_knn = confusion_matrix(
+    y_test_encoded,
+    y_test_pred_knn,
+    labels=[0, 1]
+)
+disp = ConfusionMatrixDisplay(
+    cm_knn,
+    display_labels=['Osmancik (0)', 'Cammeo (1)']
+)
+disp.plot(cmap='Blues', values_format='d')
+plt.grid(False)
+plt.title('Confusion Matrix KNN (Data Uji)')
+plt.show()
+tn, fp, fn, tp = cm_knn.ravel()
+print(f"TP (Cammeo diprediksi Cammeo)      : {tp}")
+print(f"TN (Osmancik diprediksi Osmancik)  : {tn}")
+print(f"FP (Osmancik diprediksi Cammeo)    : {fp}")
+print(f"FN (Cammeo diprediksi Osmancik)    : {fn}")
